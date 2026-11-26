@@ -3,7 +3,7 @@
 This tool is part of the NavSys suite.<br>
 Its goal is to generate a Navigation Database for the navigation system to be queried.<br>
 From the database, the navigation system shall be able to extract all the info needed to accurately plan and navigate a path around the Earth.
-## what it does
+## What it does
 the basic functions of this tool are
  - Acquire the info hold by Arinc 424 files
  - Browse those data to let the user inspect the data before final processing

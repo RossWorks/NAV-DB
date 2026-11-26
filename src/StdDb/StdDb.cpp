@@ -352,10 +352,10 @@ void StdDb::ClearDbRecord( DbRecord_t *Record){
   Record->Channel     = 0;
   Record->ChMode      = X;
   Record->Class       = UNKNOWN;
-  for (i=0; i<3; i++){Record->CountryCode[i] = '\0';}
+  Record->CountryCode.clear();
   Record->Freq.Value  = 0;
   Record->Freq.Status = false;
-  for (i=0; i<5; i++){Record->ICAO[i] = '\0';}
+  Record->ICAO.clear();
   Record->ID = 0;
   Record->Lat = {0.0, false};
   Record->Lon = {0.0, false};
