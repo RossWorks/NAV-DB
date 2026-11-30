@@ -4,32 +4,12 @@
       "label": "Build project",
       "type": "process",
       "command": "gprbuild",
+      "args": ["-P","NavDb.gpr"],
       "problemMatcher": [],
       "group": {
         "kind": "build",
         "isDefault": true
       }
-    },
-    {
-      "type": "gprbuild",
-      "projectFile": "NavDb.gpr",
-      "problemMatcher": [
-        "$ada"
-      ],
-      "group": "build",
-      "label": "Build current project",
-      "args": [
-        "-Xinterface=GUI -Xmode=debug"
-      ]
-    },
-    {
-      "type": "gnat",
-      "taskKind": "buildProject",
-      "problemMatcher": [
-        "$ada"
-      ],
-      "group": "build",
-      "label": "ada: Build current project"
     }
   ]
 }

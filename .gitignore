@@ -1,6 +1,7 @@
 **/bin/**
 **/Data/**
 **/obj/**
+**/lib/**
 **/build/**
 **/CMakeFiles/**
 **/Graphs/**

@@ -1,5 +1,6 @@
-project NavDb is
+with "cli11.gpr";
 
+project NavDb is
 
   for Languages use ("C++");
   for Object_Dir use "./obj";
@@ -12,7 +13,13 @@ project NavDb is
   end Builder;
 
   package Compiler is
-    for Default_Switches("C++") use ("-std=c++20", "-pthread", "-g");
+    for Default_Switches("C++") use ("-std=c++20", "-pthread", "-g",
+                                     "-DCLI11_COMPILE", "-fdiagnostics-color=always",
+                                     "-I" & NavDb'Project_Dir & "external/CLI11/include");
   end Compiler;
+
+  package Linker is
+    for Default_Switches("C++") use ("-L"& NavDb'Project_Dir &"external/libs");
+  end Linker;
 
 end NavDb;

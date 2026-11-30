@@ -1,0 +1,18 @@
+library project cli11 is
+
+   for Languages use ("C++");
+   for Source_Dirs use ("external/CLI11/src");
+   for Source_Files use ("Precompile.cpp");
+
+   for Object_Dir use "obj/cli11";
+   for Library_Name use "cli11";
+   for Library_Dir use "lib";
+   for Library_Kind use "static";
+
+   Inc_Dir := cli11'Project_Dir & "/external/CLI11/include";
+
+   package Compiler is
+      for Switches ("C++") use ("-std=c++17", "-O2", "-DCLI11_COMPILE", "-I" & Inc_Dir, "-v");
+   end Compiler;
+
+end cli11;

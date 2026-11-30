@@ -14,7 +14,7 @@ Validated_Double ReadLon(std::string FileRecord, char StartIndex);
 Validated_Float ReadMagVar(std::string FileRecord, char StartIndex);
 
 Validated_Integer ReadElev(std::string FileRecord, char StartIndex);
-
+            
 Validated_Integer ReadInteger(std::string Filerecord, const char StartIndex,
                               const char FieldLength, const char Resolution);
 
