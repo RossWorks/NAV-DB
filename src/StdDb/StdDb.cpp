@@ -184,8 +184,8 @@ DbRecord_t StdDb::AcquireNdbRecord(std::string FileRecord, E_DbError* ReturnCode
   DbRecord_t output;
   std::string SpareString;
   output.ListType = NDB_LIST;
-  output.ICAO = ReadIcaoCode(FileRecord, C_ICAO_IDENT, 3);
-  output.CountryCode = ReadIcaoCode(FileRecord, C_COUNTRY_CODE, 2);
+  output.ICAO = ReadString(FileRecord, C_ICAO_IDENT, 3, C_ICAO_NAME_LEN);
+  output.CountryCode = ReadString(FileRecord, C_COUNTRY_CODE, 2, C_ICAO_COUNTRY_CODE_LEN);
   output.Freq.Value = 0;
   output.Freq.Status = true;
   for (uint8_t i=0; i<5; i++){
@@ -211,8 +211,8 @@ DbRecord_t StdDb::AcquireVhfRecord(std::string FileRecord, E_DbError* ReturnCode
   DbRecord_t output;
   output.ListType = VHF_LIST;
   char SpareChar = 0;
-  output.ICAO = ReadIcaoCode(FileRecord, C_ICAO_IDENT, 3);
-  output.CountryCode = ReadIcaoCode(FileRecord, C_COUNTRY_CODE, 2);
+  output.ICAO = ReadString(FileRecord, C_ICAO_IDENT, 3, C_ICAO_NAME_LEN);
+  output.CountryCode = ReadString(FileRecord, C_COUNTRY_CODE, 2, C_ICAO_NAME_LEN);
   output.MagVar = ReadMagVar(FileRecord, C_NAVAID_MAGVAR);
   switch (FileRecord[C_NAVAID_CLASS]){
     case 'V':
@@ -370,8 +370,8 @@ DbRecord_t StdDb::AcquireEnrRecord(std::string FileRecord, E_DbError* ReturnCode
   DbRecord_t output;
   output.Class = WAYPOINT;
   output.ListType = WP_LIST;
-  output.ICAO = ReadIcaoCode(FileRecord, C_ICAO_IDENT, 5);
-  output.CountryCode = ReadIcaoCode(FileRecord, C_COUNTRY_CODE, 2);
+  output.ICAO = ReadString(FileRecord, C_ICAO_IDENT, 5, C_ICAO_NAME_LEN);
+  output.CountryCode = ReadString(FileRecord, C_COUNTRY_CODE, 2, C_ICAO_NAME_LEN);
   output.Lat = ReadLat(FileRecord, C_NAVAID_LAT);
   output.Lon = ReadLon(FileRecord, C_NAVAID_LON);
   return output;
@@ -385,14 +385,14 @@ DbRecord_t StdDb::AcquireAptRecord(std::string FileRecord, E_DbError* ReturnCode
   int i = 0;
   output.Class = APT;
   output.ListType = APT_LIST;
-  output.CountryCode = ReadIcaoCode(FileRecord, 10, 2);
-  output.ICAO = ReadIcaoCode(FileRecord, C_APT_ICAO_IDENT, 4);
-  output.LongName = ReadIcaoCode(FileRecord, C_APT_LONG_NAME, C_LONG_NAME_LEN);
+  output.CountryCode = ReadString(FileRecord, 10, 2, C_ICAO_COUNTRY_CODE_LEN);
+  output.ICAO = ReadString(FileRecord, C_APT_ICAO_IDENT, 4, C_ICAO_NAME_LEN);
+  output.LongName = ReadString(FileRecord, C_APT_LONG_NAME, C_LONG_NAME_LEN, C_LONG_NAME_LEN);
   output.Lat = ReadLat(FileRecord, C_NAVAID_LAT);
   output.Lon = ReadLon(FileRecord, C_NAVAID_LON);
   output.Elev= ReadElev(FileRecord, C_APT_ELEV);
   output.MagVar = ReadMagVar(FileRecord, C_APT_MAGVAR);
-  output.IATA = ReadIcaoCode(FileRecord, C_APT_IATA_IDENT, 3);
+  output.IATA = ReadString(FileRecord, C_APT_IATA_IDENT, 3, C_ICAO_COUNTRY_CODE_LEN);
   output.LongestRWYlength = 0;
   for (i=0; i<3; i++){
     if (FileRecord[C_APT_RWY_LONG+i]!= ' '){
@@ -429,7 +429,7 @@ DbRecord_t StdDb::AcquireAptRecord(std::string FileRecord, E_DbError* ReturnCode
     output.TimeZoneOffset += FileRecord[C_APT_TIMEZONE+1]-'0'*10;
     output.TimeZoneOffset += FileRecord[C_APT_TIMEZONE+2]-'0';
   }
-  output.RecommendedNavaid = ReadIcaoCode(FileRecord, 64, 4);
+  output.RecommendedNavaid = ReadString(FileRecord, 64, 4, C_ICAO_NAME_LEN);
   return output;
 }
 
@@ -673,11 +673,11 @@ E_DbError StdDb::BuildStdDB(std::string Path, bool isLittleEndian){
 
 RwyRecord_t StdDb::AcquireRwyRecord(std::string FileRecord, E_DbError* ReturnCode){
   RwyRecord_t output;
-  output.AssAirport  = ReadIcaoCode(FileRecord,C_APT_ICAO_IDENT,4);
+  output.AssAirport  = ReadString(FileRecord,C_APT_ICAO_IDENT,4, C_ICAO_COUNTRY_CODE_LEN);
   output.Lat         = ReadLat(FileRecord, C_RWY_LATITUDE);
   output.Lon         = ReadLon(FileRecord, C_RWY_LONGITUDE);
   output.MagBearing  = ReadRwyBearing(FileRecord,27);
-  output.RwyIdent    = ReadIcaoCode(FileRecord,C_RWY_IDENTIFIER,5);
+  output.RwyIdent    = ReadString(FileRecord,C_RWY_IDENTIFIER,5, C_ICAO_NAME_LEN);
   output.Length      = ReadInteger(FileRecord, C_RWY_LENGTH, 5, 1);
   output.Gradient    = ReadFloat(FileRecord, 51, 5,  2);
   output.Elev        = ReadInteger(FileRecord, C_RWY_ELEV, 6, 1);

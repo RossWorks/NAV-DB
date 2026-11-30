@@ -87,16 +87,12 @@ Validated_Integer ReadRwyLength(std::string FileRecord, char StartIndex){
   return output;
 }
 
-std::string ReadIcaoCode(std::string FileRecord, char StartIndex, char MaxLen){
+std::string ReadString(std::string FileRecord, char StartIndex, char len,
+                       char MaxLen){
   int C = 0;
-  std::string output = "";
-  output = FileRecord.substr(StartIndex, MaxLen);
-  for (C=0; C < output.size(); C++){
-    if (output.at(C) == ' '){
-      output = output.erase(C);
-      C--;
-    }
-  }
+  std::string output("");
+  output = FileRecord.substr(StartIndex, len);
+  output.resize(MaxLen, '\0');
   return output;
 }
 
@@ -120,10 +116,10 @@ std::string GenerateDbName(int DbVersion, int DbCycle, bool isLittleEndian){
 
 void WriteVhfRecordToBuffer(const DbRecord_t VhfRecord, unsigned char* FileBuffer, bool isLittleEndian){
   int C = 0, SemiCircleCoord = 0, int_MagVar = 0;
-  for (C=C_ICD_VHF_OBJECT_ID_BYTEPOS; C<(C_ICD_VHF_OBJECT_ID_BYTEPOS+6); C++){
+  for (C=C_ICD_VHF_OBJECT_ID_BYTEPOS; C<(C_ICD_VHF_OBJECT_ID_BYTEPOS+C_ICAO_NAME_LEN); C++){
     FileBuffer[C] = VhfRecord.ICAO[C-C_ICD_VHF_OBJECT_ID_BYTEPOS];
   }
-  for (C=C_ICD_VHF_COUNTRY_CODE_BYTEPOS; C<(C_ICD_VHF_COUNTRY_CODE_BYTEPOS+4); C++){
+  for (C=C_ICD_VHF_COUNTRY_CODE_BYTEPOS; C<(C_ICD_VHF_COUNTRY_CODE_BYTEPOS+C_ICAO_COUNTRY_CODE_LEN); C++){
     FileBuffer[C] = VhfRecord.CountryCode[C-C_ICD_VHF_COUNTRY_CODE_BYTEPOS];
   }
   switch (VhfRecord.Class){
@@ -195,7 +191,7 @@ void WriteNdbRecordToBuffer(const DbRecord_t NdbRecord, unsigned char* FileBuffe
   for (C=0; C<C_ICD_NDB_OBJECT_ID_BYTEPOS+6; C++){
     FileBuffer[C] = NdbRecord.ICAO[C-C_ICD_NDB_OBJECT_ID_BYTEPOS];
   }
-  for (C=C_ICD_NDB_COUNTRY_CODE_BYTEPOS; C<(C_ICD_NDB_COUNTRY_CODE_BYTEPOS+4); C++){
+  for (C=C_ICD_NDB_COUNTRY_CODE_BYTEPOS; C<(C_ICD_NDB_COUNTRY_CODE_BYTEPOS+C_ICAO_COUNTRY_CODE_LEN); C++){
     FileBuffer[C] = NdbRecord.CountryCode[C-C_ICD_NDB_COUNTRY_CODE_BYTEPOS];
   }
   SemiCircleCoord = (int)(NdbRecord.Lat.Value*(pow(2,31))/180.0);
@@ -250,13 +246,13 @@ void WriteWptRecordToBuffer(const DbRecord_t WptRecord, unsigned char* FileBuffe
 
 void WriteAptRecordToBuffer(const DbRecord_t AptRecord, unsigned char* FileBuffer, bool isLittleEndian){
   int C = 0, SemiCircleCoord = 0, int_MagVar = 0;
-  for (C=C_ICD_APT_OBJECT_ID_BYTEPOS; C<(C_ICD_APT_OBJECT_ID_BYTEPOS+6); C++){
-    FileBuffer[C] = AptRecord.ICAO[C-C_ICD_APT_OBJECT_ID_BYTEPOS];
+  for (C=C_ICD_APT_OBJECT_ID_BYTEPOS; C<(C_ICD_APT_OBJECT_ID_BYTEPOS+C_ICAO_NAME_LEN); C++){
+    FileBuffer[C] = AptRecord.ICAO.at(C-C_ICD_APT_OBJECT_ID_BYTEPOS);
   }
-  for (C=C_ICD_APT_COUNTRY_CODE_BYTEPOS; C<(C_ICD_APT_COUNTRY_CODE_BYTEPOS+4); C++){
+  for (C=C_ICD_APT_COUNTRY_CODE_BYTEPOS; C<(C_ICD_APT_COUNTRY_CODE_BYTEPOS+C_ICAO_COUNTRY_CODE_LEN); C++){
     FileBuffer[C] = AptRecord.CountryCode[C-C_ICD_APT_COUNTRY_CODE_BYTEPOS];
   }
-  for (C=C_ICD_APT_IATA_CODE_BYTEPOS; C<(C_ICD_APT_IATA_CODE_BYTEPOS+4); C++){
+  for (C=C_ICD_APT_IATA_CODE_BYTEPOS; C<(C_ICD_APT_IATA_CODE_BYTEPOS+C_ICAO_COUNTRY_CODE_LEN); C++){
     FileBuffer[C] = AptRecord.IATA[C-C_ICD_APT_IATA_CODE_BYTEPOS];
   }
   int_MagVar = (int)(AptRecord.MagVar.Value*100.0);

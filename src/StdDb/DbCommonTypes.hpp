@@ -10,6 +10,11 @@
 #define WPT_TABLE_ROW_SIZE_IN_BYTES 16
 #define TABLE_HEADER_SIZE_IN_BYTES 8
 
+
+
+const char C_ICAO_NAME_LEN            = 6;
+const char C_ICAO_COUNTRY_CODE_LEN    = 2;
+
 const char C_APT_ELEV         = 56;
 const char C_APT_IATA_IDENT   = 13;
 const char C_APT_ICAO_IDENT   =  6;
@@ -73,7 +78,7 @@ const char C_ICD_NDB_LON_BYTEPOS          = 16;
 const char C_ICD_NDB_MAGVAR_BYTEPOS       = 20;
 const char C_ICD_NDB_FREQ_BYTEPOS         = 24;
 
-/*Waypoints Filed positions*/
+/*Waypoints Field positions*/
 const char C_ICD_WPT_OBJECT_ID_BYTEPOS    =  0;
 const char C_ICD_WPT_LAT_BYTEPOS          =  8;
 const char C_ICD_WPT_LON_BYTEPOS          = 12;

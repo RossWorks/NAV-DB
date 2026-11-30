@@ -21,7 +21,7 @@ Validated_Integer ReadInteger(std::string Filerecord, const char StartIndex,
 Validated_Float ReadFloat(std::string FileRecord, char StartIndex, uint8_t Length,
                           uint8_t DecimalDigits);
 
-std::string ReadIcaoCode(std::string FileRecord, char StartIndex, char MaxLen);
+std::string ReadString(std::string FileRecord, char StartIndex, char MaxLen, char PadTo);
 
 std::string GenerateDbName(int DbVersion, int DbCycle, bool isLittleEndian);
 
